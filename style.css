@@ -76,16 +76,14 @@ em{color:white}
 #projeler h1{font-size:clamp(36px,5vw,60px)}
 .hero>.wrap{display:grid;grid-template-columns:52% 43%;gap:5%;align-items:center}
 .hero{padding-block:46px}
-.atlas{max-width:480px;width:100%;margin:auto}
-#icons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.atlas{min-width:0;max-width:480px;width:100%;margin:auto}
 .atlas button,.atlas select{background:#050505;color:var(--gold);border:1px solid #444;border-radius:6px;cursor:pointer;font:16px Georgia,serif}
-#icons button{aspect-ratio:1;border-color:transparent;padding:5%;display:grid}
-#icons span{background-size:300% 300%;filter:saturate(.68);border-radius:8px}
-#icons button:hover,#icons button[aria-pressed=true],.controls button:hover{border-color:var(--gold)}
-.controls{display:flex;justify-content:center;gap:12px;margin:18px 0 6px}
-.controls button{width:44px;height:42px;font:22px Arial}
-.controls select{padding:0 10px}
-#caption{text-align:center;font-size:15px;color:#ddd}
+.controls button:hover{border-color:var(--gold)}
+#city-image{display:block;width:min(100%,390px);height:auto;margin:auto;object-fit:contain;mix-blend-mode:screen;filter:saturate(.75)}
+.controls{display:flex;justify-content:center;gap:6px;margin:18px 0 6px}
+.controls button{flex:none;width:40px;height:42px;font:22px Arial}
+.controls select{padding:0 5px;min-width:0}
+#caption{text-align:center;font:26px Georgia,serif;color:var(--gold);margin-top:16px}
 @media(max-width:950px){
  .hero>.wrap{grid-template-columns:1fr}
  .hero p{max-width:100%}

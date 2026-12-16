@@ -1,4 +1,4 @@
-// Plaka sırasına göre her görselde dokuz il bulunur.
+// Plaka numarası, dosya adı ve seçici aynı sırayı kullanır.
 const cities = [
   ["Adana", "Taşköprü"],
   ["Adıyaman", "Nemrut Dağı"],
@@ -83,41 +83,47 @@ const cities = [
   ["Düzce", "Efteni Gölü"]
 ];
 const selector = document.querySelector(".atlas select");
-const icons = document.querySelector("#icons");
+const picture = document.querySelector("#city-image");
 const caption = document.querySelector("#caption");
-const [previous, next] = document.querySelectorAll(".controls button");
+const [previous, next, toggle] = document.querySelectorAll(".controls button");
+const preload = new Image();
+let timer;
+let paused = false;
 
 cities.forEach(([city], index) => {
-  const code = String(index + 1).padStart(2, "0");
-  selector.add(new Option(code + " · " + city, index));
+  const plate = String(index + 1).padStart(2, "0");
+  selector.add(new Option(plate + " · " + city, plate));
 });
 
-function selectCity(index) {
-  const group = Math.floor(index / 9);
-  if (group !== Number(icons.dataset.group)) {
-    icons.dataset.group = group;
-    icons.replaceChildren();
-    for (let i = 0; i < 9; i++) {
-      const id = group * 9 + i;
-      const button = document.createElement("button");
-      const image = document.createElement("span");
-      image.style.backgroundImage = "url(iller/" + group + ".webp)";
-      image.style.backgroundPosition = (i % 3) * 50 + "% " + Math.floor(i / 3) * 50 + "%";
-      button.title = cities[id].join(" · ");
-      button.setAttribute("aria-label", button.title);
-      button.append(image);
-      button.onclick = () => selectCity(id);
-      icons.append(button);
-    }
+function schedule() {
+  clearTimeout(timer);
+  if (!paused && !document.hidden) {
+    timer = setTimeout(() => {
+      if (CSS.supports("selector(:open)") && selector.matches(":open")) schedule();
+      else showCity(selector.selectedIndex + 1);
+    }, 3000);
   }
-  selector.selectedIndex = index;
-  caption.textContent = cities[index][1];
-  Array.from(icons.children).forEach((button, i) => {
-    button.setAttribute("aria-pressed", i === index % 9);
-  });
 }
 
-selector.onchange = () => selectCity(selector.selectedIndex);
-previous.onclick = () => selectCity((selector.selectedIndex + cities.length - 9) % cities.length);
-next.onclick = () => selectCity((selector.selectedIndex + 9) % cities.length);
-selectCity(33);
+function showCity(index) {
+  const current = (index + cities.length) % cities.length;
+  const [city, symbol] = cities[current];
+  selector.selectedIndex = current;
+  picture.src = "iller/" + selector.value + ".webp";
+  picture.alt = city + " · " + symbol;
+  caption.textContent = symbol;
+  preload.src = "iller/" + selector.options[(current + 1) % cities.length].value + ".webp";
+  schedule();
+}
+
+previous.onclick = () => showCity(selector.selectedIndex - 1);
+next.onclick = () => showCity(selector.selectedIndex + 1);
+selector.onchange = () => showCity(selector.selectedIndex);
+toggle.onclick = () => {
+  paused = !paused;
+  toggle.textContent = paused ? "▶" : "Ⅱ";
+  toggle.setAttribute("aria-label", paused ? "Slaytları oynat" : "Slaytları duraklat");
+  schedule();
+};
+document.addEventListener("visibilitychange", schedule);
+showCity(0);
