@@ -109,7 +109,25 @@ function showCity(index) {
   const current = (index + cities.length) % cities.length;
   const [city, symbol] = cities[current];
   selector.selectedIndex = current;
-  picture.src = "iller/" + selector.value + ".webp";
+  const source = "iller/" + selector.value + ".webp";
+  picture.parentElement.querySelector(".outgoing")?.remove();
+  if (picture.getAttribute("src") !== source && picture.naturalWidth &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const outgoing = picture.cloneNode();
+    outgoing.removeAttribute("id");
+    outgoing.alt = "";
+    outgoing.className = "outgoing";
+    picture.after(outgoing);
+    picture.onload = picture.onerror = () => {
+      outgoing.animate([{opacity: 1}, {opacity: 0}], {
+        duration: 650, easing: "ease-in-out"
+      }).onfinish = () => outgoing.remove();
+      caption.animate([{opacity: 0}, {opacity: 1}], {duration: 500});
+    };
+  } else {
+    picture.onload = picture.onerror = null;
+  }
+  picture.src = source;
   picture.alt = city + " · " + symbol;
   caption.textContent = symbol;
   preload.src = "iller/" + selector.options[(current + 1) % cities.length].value + ".webp";

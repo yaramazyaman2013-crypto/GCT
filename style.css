@@ -79,7 +79,9 @@ em{color:white}
 .atlas{min-width:0;max-width:480px;width:100%;margin:auto}
 .atlas button,.atlas select{background:#050505;color:var(--gold);border:1px solid #444;border-radius:6px;cursor:pointer;font:16px Georgia,serif}
 .controls button:hover{border-color:var(--gold)}
-#city-image{display:block;width:min(100%,390px);height:auto;margin:auto;object-fit:contain;mix-blend-mode:screen;filter:saturate(.75)}
+.city-frame{position:relative;width:min(100%,390px);margin:auto;mix-blend-mode:screen;filter:saturate(.75)}
+.city-frame img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:black}
+.outgoing{position:absolute;inset:0}
 .controls{display:flex;justify-content:center;gap:6px;margin:18px 0 6px}
 .controls button{flex:none;width:40px;height:42px;font:22px Arial}
 .controls select{padding:0 5px;min-width:0}
@@ -89,4 +91,10 @@ em{color:white}
  .hero p{max-width:100%}
  .intro{margin-bottom:28px}
  .hero>.wrap{gap:0}
+}
+#alti-ok{border-top:1px solid #38322b}
+#alti-ok .wrap{max-width:850px}
+#alti-ok h2{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
 }
