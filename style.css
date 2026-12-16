@@ -1,0 +1,94 @@
+*{box-sizing:border-box}
+:root{--ink:#f6f4ef;--gold:#edc17d;--red:#d21c2c}
+body{margin:0;background:#0a0a0b;color:var(--ink);font:16px/1.7 Arial,sans-serif}
+.wrap{width:min(86%,1200px);margin:auto}
+header,footer,.hero{background:#050505;color:#fffaf0}
+header{border-bottom:1px solid #ffffff26}
+.row,.brand,nav,.btn,.actions,.kicker{display:flex;align-items:center}
+.row{justify-content:space-between;padding:20px 0}
+a{text-decoration:none;color:inherit}
+.brand{font:bold 19px/1.1 Georgia,serif;gap:12px}
+.brand img{width:55px}
+nav{gap:clamp(18px,3vw,48px);font-size:15px}
+nav a:hover,footer a:hover{color:var(--gold)}
+.btn{background:var(--red);color:white;gap:15px;justify-content:center;padding:0 23px;min-height:49px;font:bold 15px Arial;border-radius:6px;transition:background .2s}
+.btn span{font:21px Arial}
+.outline,.discord{background:transparent;color:inherit;border:1px solid #87909a}
+.discord{gap:10px;min-height:44px;padding:0 17px;border-color:#caa66d;color:var(--gold)}
+.btn:hover{background:#941825;color:white}
+.outline:hover,.discord:hover{background:var(--gold);color:#080808}
+.hero{position:relative;isolation:isolate;padding:clamp(66px,6.2vw,105px) 0}
+.kicker{font:bold 12px/1.6 Arial;letter-spacing:2px;text-transform:uppercase;gap:14px;color:#ff626b}
+.kicker:before{content:"";width:40px;height:2px;background:var(--red);flex:none}
+.hero .kicker{color:var(--gold)}
+h1,h2,h3{font:normal 48px/1.1 Georgia,serif;margin:0;letter-spacing:-.03em}
+h1{font-size:clamp(48px,5.25vw,79px);margin:24px 0;line-height:1.04}
+p{color:#c7c7cb}
+.hero p{font-size:clamp(16px,1.3vw,19px);color:#d1d7de;width:100%;max-width:530px}
+.actions{gap:14px;margin-top:32px}
+section:not(.hero){padding:62px 0}
+#projeler h1{display:flex;align-items:center;gap:26px}
+#projeler h1:after{content:"";height:1px;background:#363638;flex:1}
+article{display:grid;grid-template-columns:34% auto;background:#141415;border:1px solid #313133;border-radius:10px;overflow:hidden;margin-top:32px}
+.cover{display:grid;place-items:center;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 14px,#b6945725 15px 16px),#1b1b1c;padding:38px}
+.cover img{width:min(100%,210px);transform:rotate(-6deg);box-shadow:3px 4px #ded7c7,8px 14px 26px #362a1b45}
+.info{padding:clamp(28px,4vw,60px)}
+h3{font-size:clamp(28px,2.7vw,40px);margin-top:16px}
+small{color:#bababe}
+#duyuru{background:#111112}
+#duyuru .wrap,#ilkeler .wrap{max-width:850px}
+#duyuru h2{margin-top:14px}
+.principle{border-top:1px solid #353535;margin-top:26px;padding-top:10px;counter-increment:item}
+.principle h3{font-size:28px}
+.principle h3:before{content:"0" counter(item);color:#ff626b;margin-right:20px;font:16px Arial}
+.sign{font-style:italic}
+footer{font-size:14px}
+@media(max-width:950px){
+ header .row{flex-wrap:wrap;gap:18px}
+ nav{order:3;justify-content:space-between;width:100%}
+ .wrap{width:90%}
+}
+@media(max-width:760px){
+ .hero{padding:46px 0}
+ .hero p{width:auto}
+ h1{font-size:11.2vw}
+ h2{font-size:36px}
+ .brand{font-size:15px;gap:6px}
+ .brand img{width:36px}
+ .btn{padding:0 14px;gap:8px;font-size:14px}
+ .discord{font-size:13px;padding:0 9px;min-height:39px}
+ .discord svg:last-child{display:none}
+ nav{font-size:14px;gap:6px}
+ .kicker{font-size:10px;letter-spacing:1.3px;gap:8px}
+ .kicker:before{width:22px}
+ article{display:block}
+ .info{padding:24px 18px}
+ .cover img{width:160px}
+ section:not(.hero){padding:40px 0}
+ footer .row{font-size:12px}
+}
+@media(max-width:370px){
+ .discord svg{display:none}
+ .actions{gap:6px}
+ .btn{padding:0 9px}
+}
+em{color:white}
+#projeler h1{font-size:clamp(36px,5vw,60px)}
+.hero>.wrap{display:grid;grid-template-columns:52% 43%;gap:5%;align-items:center}
+.hero{padding-block:46px}
+.atlas{max-width:480px;width:100%;margin:auto}
+#icons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.atlas button,.atlas select{background:#050505;color:var(--gold);border:1px solid #444;border-radius:6px;cursor:pointer;font:16px Georgia,serif}
+#icons button{aspect-ratio:1;border-color:transparent;padding:5%;display:grid}
+#icons span{background-size:300% 300%;filter:saturate(.68);border-radius:8px}
+#icons button:hover,#icons button[aria-pressed=true],.controls button:hover{border-color:var(--gold)}
+.controls{display:flex;justify-content:center;gap:12px;margin:18px 0 6px}
+.controls button{width:44px;height:42px;font:22px Arial}
+.controls select{padding:0 10px}
+#caption{text-align:center;font-size:15px;color:#ddd}
+@media(max-width:950px){
+ .hero>.wrap{grid-template-columns:1fr}
+ .hero p{max-width:100%}
+ .intro{margin-bottom:28px}
+ .hero>.wrap{gap:0}
+}
