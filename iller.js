@@ -5,7 +5,7 @@ const cities = [
   ["Afyonkarahisar", "Karahisar Kalesi"],
   ["Ağrı", "İshak Paşa Sarayı"],
   ["Amasya", "Yalıboyu Evleri"],
-  ["Ankara", "Atakule"],
+  ["Ankara", "Anıtkabir"],
   ["Antalya", "Hadrian Kapısı"],
   ["Artvin", "Çifte Köprüler"],
   ["Aydın", "İncir"],
