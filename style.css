@@ -98,3 +98,5 @@ em{color:white}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
 }
+#alti-ok h3{margin-top:1.4em;font-size:clamp(26px,3vw,34px)}
+#alti-ok .pledge{border-left:3px solid var(--red);padding-left:20px;margin-top:36px;color:var(--ink);font:21px/1.55 Georgia,serif}
