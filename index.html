@@ -36,6 +36,13 @@
       </div>
       </div>
       <div class="atlas" role="group" aria-label="81 ilin simgeleri">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <filter id="flag-gold" color-interpolation-filters="sRGB">
+            <!-- Yalnızca kırmızının baskın olduğu tonlara yeşil ve mavi ekle. -->
+            <feColorMatrix values="0 0 0 0 0   .7 -1.25 0 0 0   .18 -.36 0 0 0   0 0 0 1 0"/>
+            <feComposite in2="SourceGraphic" operator="arithmetic" k2="1" k3="1"/>
+          </filter>
+        </svg>
         <div class="city-frame">
           <img id="city-image" width="420" height="420" src="iller/01.webp" alt="Adana · Taşköprü">
         </div>
